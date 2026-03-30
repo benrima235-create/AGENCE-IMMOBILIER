@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Elysia Immo | Appartements de luxe - Ngaoundéré Cameroun</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fefaf5;
+            color: #2c2418;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0e7dc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b87c4f;
+            border-radius: 10px;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background: rgba(255, 251, 245, 0.98);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #f0e2d4;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #9b5e2c, #d48f4b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            color: #c27e3a;
+            background: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #4a3727;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #b87c4f;
+        }
+        .contact-btn {
+            background: #9b5e2c;
+            color: white !important;
+            padding: 0.5rem 1.3rem;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .contact-btn:hover {
+            background: #7c471f;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section avec photo locale */
+        .hero {
+            background: linear-gradient(135deg, #fbf5ed 0%, #fff7ef 100%);
+            padding: 2.5rem 2rem 3rem;
+            text-align: center;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            max-width: 900px;
+            margin: 0 auto 0.8rem;
+            line-height: 1.2;
+            color: #5a3a24;
+        }
+        .hero h1 i {
+            color: #d48f4b;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #7a5a44;
+            max-width: 680px;
+            margin: 0 auto 1.5rem;
+        }
+        .location-badge {
+            display: inline-flex;
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            gap: 10px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        .location-badge i {
+            color: #b87c4f;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            color: #4a2c18;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #d48f4b;
+            margin-top: 8px;
+            border-radius: 4px;
+        }
+
+        /* Grille d'appartements */
+        .apartments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.12);
+        }
+        .card-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .badge-status {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .card-content {
+            padding: 1.5rem;
+        }
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #3e2a1c;
+        }
+        .location-text {
+            font-size: 0.85rem;
+            color: #b87c4f;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .features-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 1rem 0;
+            border-top: 1px solid #f0e2d4;
+            padding-top: 1rem;
+        }
+        .features-list span {
+            background: #fef5ea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #9b5e2c;
+            margin: 0.5rem 0;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.8rem;
+        }
+        .btn-reserve {
+            background: #9b5e2c;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-reserve:hover {
+            background: #7c471f;
+            transform: scale(1.02);
+        }
+        .btn-details {
+            background: none;
+            border: 1.5px solid #d48f4b;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #b87c4f;
+            transition: 0.2s;
+            cursor: pointer;
+            background: white;
+        }
+        .btn-details:hover {
+            background: #d48f4b;
+            color: white;
+        }
+
+        /* Modal de réservation 3 mois */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-card {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 2rem;
+            position: relative;
+            animation: fadeUp 0.25s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .modal-close {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #9b8a7a;
+        }
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .price-detail {
+            background: #fef0e4;
+            padding: 1rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e2d5c8;
+            border-radius: 28px;
+            font-family: inherit;
+            background: #fefaf5;
+        }
+        .btn-primary {
+            background: #9b5e2c;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: #7c471f;
+        }
+        .toast-msg {
+            background: #2c5a3b;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1500;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        /* Section contact */
+        .contact-section {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            border: 1px solid #f0e2d4;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #e2d5c8;
+            border-radius: 28px;
+            font-family: inherit;
+            background: #fefaf5;
+        }
+        .submit-btn {
+            background: #9b5e2c;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        footer {
+            background: #2c2418;
+            color: #e9dbcf;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; gap: 1rem; }
+            .hero h1 { font-size: 1.8rem; }
+        }
+        .photo-gallery-tag {
+            font-size: 0.7rem;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            position: absolute;
+            bottom: 8px;
+            left: 12px;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">TERRES <span>D'ADOUM</span> • NGAOUNDERE</div>
+    <div class="nav-links">
+        <a href="#" class="active">Accueil</a>
+        <a href="#apartments">Nos Appartements</a>
+        <a href="#contact">Contact</a>
+        <a href="#" class="contact-btn" id="navContactBtn">Réservation rapide</a>
+    </div>
+</div>
+
+<section class="hero">
+    <div class="location-badge">
+        <i class="fas fa-map-marker-alt"></i> Ngaoundéré, Cameroun • Quartier Domayo / Plateau
+    </div>
+    <h1>Appartements Prestige <i class="fas fa-home"></i><br>3 Chambres · 3 Douches · Salon d'Accueil · Salle à Manger</h1>
+    <p>Vivez l'élégance africaine moderne : des espaces généreux, une décoration soignée et un confort absolu à Ngaoundéré.</p>
+</section>
+
+<div class="container" id="apartments">
+    <h2 class="section-title">Nos résidences d'exception</h2>
+    <div class="apartments-grid" id="apartmentsGrid"></div>
+</div>
+
+<div class="container" id="contact">
+    <div class="contact-section">
+        <h2 class="section-title" style="margin-top:0">Demande de visite ou renseignements</h2>
+        <p style="margin-bottom:1rem;">Laissez-nous vos coordonnées, nous vous guiderons pour visiter nos appartements uniques.</p>
+        <form id="contactForm">
+            <div class="form-row">
+                <div class="form-group"><input type="text" placeholder="Nom complet" id="fullName" required></div>
+                <div class="form-group"><input type="email" placeholder="Email" id="email" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><input type="tel" placeholder="Téléphone Whatsapp" id="phone"></div>
+                <div class="form-group">
+                    <select id="apartmentInterest">
+                        <option value="">Choisissez un appartement</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group"><textarea rows="2" placeholder="Message (optionnel)" id="message"></textarea></div>
+            <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Envoyer la demande</button>
+        </form>
+        <p style="margin-top: 1rem; font-size:0.75rem;"><i class="fas fa-shield-alt"></i> Vos données sont sécurisées</p>
+    </div>
+</div>
+
+<footer>
+    <p><i class="fas fa-building"></i> Adoum Résidences - Ngaoundéré, Cameroun | Boulevard de la Gare, Domayo</p>
+    <p><i class="fas fa-phone-alt"></i> +237 6 99 88 77 44 &nbsp;|&nbsp; <i class="fas fa-envelope"></i> contact@terresadoum.cm</p>
+    <p style="margin-top:0.5rem;">© 2025 - Appartements 3 chambres / 3 douches / Salon d'accueil & Salle à manger</p>
+</footer>
+
+<div id="toastMsg" class="toast-msg">✓ Opération réussie</div>
+
+<!-- MODAL RESERVATION 3 MOIS -->
+<div id="reservationModal" class="modal">
+    <div class="modal-card">
+        <span class="modal-close" id="closeReserveModal">&times;</span>
+        <div class="modal-title" id="reserveModalTitle">Réservation 3 mois</div>
+        <div id="reserveApartmentInfo"></div>
+        <div class="price-detail" id="priceDetailBlock"></div>
+        <form id="reservationForm">
+            <div class="form-group"><input type="text" placeholder="Nom & Prénom" id="resName" required></div>
+            <div class="form-group"><input type="email" placeholder="Email" id="resEmail" required></div>
+            <div class="form-group"><input type="tel" placeholder="Téléphone" id="resPhone" required></div>
+            <div class="form-group">
+                <select id="resDuration" required>
+                    <option value="3">3 mois (location ferme)</option>
+                </select>
+            </div>
+            <div class="form-group"><input type="date" id="startDate" required placeholder="Date d'arrivée souhaitée"></div>
+            <button type="submit" class="btn-primary"><i class="fas fa-calendar-check"></i> Confirmer la réservation (3 mois)</button>
+        </form>
+        <p style="font-size:0.7rem; margin-top:0.8rem; text-align:center;">* Un acompte de 30% sera demandé pour valider la réservation</p>
+    </div>
+</div>
+
+<script>
+    // Données des appartements : 3 chambres, 3 douches, salon d'accueil, salle à manger
+    const apartments = [
+        {
+            id: 1,
+            title: "Résidence Harmattan",
+            location: "Quartier Plateau, Ngaoundéré",
+            pricePerMonth: 450000, // FCFA / mois
+            priceDisplay: "450 000 FCFA / mois",
+            surface: "158 m²",
+            description: "Somptueux appartement avec 3 chambres spacieuses, 3 salles de douche modernes, un grand salon d'accueil lumineux et une salle à manger élégante. Parquet massif, climatisation réversible.",
+            features: ["3 chambres climatisées", "3 douches à l'italienne", "Salon d'accueil 45m²", "Salle à manger séparée", "Cuisine américaine équipée", "Balcon vue ville"],
+            img: "https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=600",
+            status: "Disponible"
+        },
+        {
+            id: 2,
+            title: "Villa Sahel Prestige",
+            location: "Domayo - Ngaoundéré",
+            pricePerMonth: 525000,
+            priceDisplay: "525 000 FCFA / mois",
+            surface: "172 m²",
+            description: "Appartement de haut standing, 3 chambres en suite avec douche privative, grand salon d'accueil avec canapés design, salle à manger pouvant accueillir 8 personnes. Équipements haut de gamme.",
+            features: ["3 chambres suites", "3 douches + WC invités", "Salon d'accueil 52m²", "Salle à manger formelle", "Terrasse 20m²", "Parking sécurisé"],
+            img: "https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=600",
+            status: "Disponible"
+        },
+        {
+            id: 3,
+            title: "Les Terrasses de l'Adamaoua",
+            location: "Ngaoundéré, Rue des Écoliers",
+            pricePerMonth: 390000,
+            priceDisplay: "390 000 FCFA / mois",
+            surface: "145 m²",
+            description: "Concept moderne africain: trois chambres avec salle d'eau privative, grand salon d'accueil ouvert sur une salle à manger généreuse, parquet exotique, climatisation split.",
+            features: ["3 chambres", "3 douches spacieuses", "Salon d'accueil avec TV", "Salle à manger chic", "Jardin intérieur", "Vidéo surveillance"],
+            img: "https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=600",
+            status: "Dernier disponible"
+        },
+        {
+            id: 4,
+            title: "Résidence Royale",
+            location: "Ngaoundéré - Centre Ville",
+            pricePerMonth: 610000,
+            priceDisplay: "610 000 FCFA / mois",
+            surface: "195 m²",
+            description: "Appartement exceptionnel : 3 grandes chambres avec chacune douche et dressing, un somptueux salon d'accueil de 60m², salle à manger indépendante avec verrière. Prestige absolu.",
+            features: ["3 chambres luxueuses", "3 douches hydromassage", "Salon d'accueil double hauteur", "Salle à manger 8 places", "Cuisine pro", "2 places parking"],
+            img: "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600",
+            status: "Disponible"
+        }
+    ];
+
+    const grid = document.getElementById('apartmentsGrid');
+    const apartmentSelect = document.getElementById('apartmentInterest');
+
+    // Fonction pour formater le prix total pour 3 mois
+    function getTotalFor3Months(monthlyPrice) {
+        return monthlyPrice * 3;
+    }
+
+    function renderApartments() {
+        grid.innerHTML = '';
+        apartmentSelect.innerHTML = '<option value="">Sélectionner un appartement</option>';
+        apartments.forEach(ap => {
+            // Carte HTML
+            const card = document.createElement('div');
+            card.classList.add('card');
+            card.setAttribute('data-id', ap.id);
+            card.innerHTML = `
+                <div class="card-img" style="background-image: url('${ap.img}'); background-size: cover;">
+                    <span class="badge-status">${ap.status}</span>
+                    <div class="photo-gallery-tag"><i class="fas fa-camera"></i> Photo réelle</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-title">${ap.title}</div>
+                    <div class="location-text"><i class="fas fa-map-pin"></i> ${ap.location}</div>
+                    <div class="features-list">
+                        <span><i class="fas fa-bed"></i> 3 Chambres</span>
+                        <span><i class="fas fa-shower"></i> 3 Douches</span>
+                        <span><i class="fas fa-couch"></i> Salon accueil</span>
+                        <span><i class="fas fa-utensils"></i> Salle à manger</span>
+                        <span><i class="fas fa-ruler-combined"></i> ${ap.surface}</span>
+                    </div>
+                    <div class="price">${ap.priceDisplay}</div>
+                    <div class="card-footer">
+                        <button class="btn-reserve" data-id="${ap.id}" data-monthly="${ap.pricePerMonth}" data-title="${ap.title}"><i class="fas fa-calendar-alt"></i> Réserver 3 mois</button>
+                        <button class="btn-details" data-id="${ap.id}">Détails</button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+
+            // Ajout select formulaire
+            const option = document.createElement('option');
+            option.value = ap.title;
+            option.textContent = `${ap.title} - ${ap.location} (${ap.priceDisplay})`;
+            apartmentSelect.appendChild(option);
+        });
+    }
+
+    // Modal de réservation 3 mois
+    const reserveModal = document.getElementById('reservationModal');
+    const closeReserveBtn = document.getElementById('closeReserveModal');
+    let currentReserveApartment = null;
+
+    function openReserveModal(apartment) {
+        currentReserveApartment = apartment;
+        const total3 = getTotalFor3Months(apartment.pricePerMonth);
+        document.getElementById('reserveModalTitle').innerText = `Réserver ${apartment.title} pour 3 mois`;
+        document.getElementById('reserveApartmentInfo').innerHTML = `<p><i class="fas fa-home"></i> ${apartment.title} - ${apartment.location}</p>`;
+        document.getElementById('priceDetailBlock').innerHTML = `
+            <strong>Tarif spécial location 3 mois :</strong><br>
+            Prix mensuel : ${apartment.priceDisplay}<br>
+            <span style="font-size:1.3rem; font-weight:800;">Total 3 mois : ${total3.toLocaleString()} FCFA</span><br>
+            <small>Réservation ferme pour 3 mois (location saisonnière)</small>
+        `;
+        // reset form
+        document.getElementById('reservationForm').reset();
+        reserveModal.style.display = 'flex';
+    }
+
+    function closeReserveModalFn() {
+        reserveModal.style.display = 'none';
+    }
+
+    // Gestionnaires d'événements
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('btn-reserve')) {
+            const id = parseInt(e.target.getAttribute('data-id'));
+            const apt = apartments.find(a => a.id === id);
+            if (apt) openReserveModal(apt);
+        }
+        if (e.target.classList.contains('btn-details')) {
+            const id = parseInt(e.target.getAttribute('data-id'));
+            const apt = apartments.find(a => a.id === id);
+            if (apt) {
+                // Popup simple d'information détaillée
+                alert(`🏠 ${apt.title}\n📍 ${apt.location}\n📐 ${apt.surface}\n💸 ${apt.priceDisplay}\n\n✨ Description: ${apt.description}\n\n🛋️ Équipements: ${apt.features.join(", ")}\n\n✅ 3 chambres, 3 douches privatives, salon d'accueil et salle à manger.`);
+            }
+        }
+        if (e.target === reserveModal) closeReserveModalFn();
+    });
+    closeReserveBtn.addEventListener('click', closeReserveModalFn);
+
+    // Soumission formulaire réservation 3 mois
+    const reservationForm = document.getElementById('reservationForm');
+    const toast = document.getElementById('toastMsg');
+    let toastTimeout;
+
+    function showToastMsg(msg) {
+        toast.textContent = msg || "✓ Demande envoyée avec succès";
+        toast.style.opacity = '1';
+        if(toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toast.style.opacity = '0', 3500);
+    }
+
+    reservationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentReserveApartment) {
+            showToastMsg("Erreur, veuillez réessayer");
+            return;
+        }
+        const name = document.getElementById('resName').value.trim();
+        const email = document.getElementById('resEmail').value.trim();
+        const phone = document.getElementById('resPhone').value.trim();
+        const startDate = document.getElementById('startDate').value;
+        if(!name || !email || !phone || !startDate) {
+            showToastMsg("Veuillez remplir tous les champs");
+            return;
+        }
+        const totalAmount = getTotalFor3Months(currentReserveApartment.pricePerMonth);
+        // Simulation envoi vers agence
+        console.log("Réservation 3 mois:", {
+            appartement: currentReserveApartment.title,
+            nom: name,
+            email,
+            téléphone: phone,
+            dateArrivée: startDate,
+            montantTotal: totalAmount + " FCFA"
+        });
+        showToastMsg(`✅ Félicitations ${name} ! Votre demande pour ${currentReserveApartment.title} (3 mois) a été reçue. Total: ${totalAmount.toLocaleString()} FCFA. Nous vous contacterons sous 24h.`);
+        reserveModal.style.display = 'none';
+        reservationForm.reset();
+    });
+
+    // Formulaire contact principal
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        if(!name || !email) {
+            showToastMsg("Veuillez indiquer votre nom et email");
+            return;
+        }
+        showToastMsg(`Merci ${name} ! Votre demande a été envoyée à notre agence de Ngaoundéré.`);
+        contactForm.reset();
+        document.getElementById('apartmentInterest').selectedIndex = 0;
+    });
+
+    // Scroll smooth + navigation
+    document.querySelectorAll('.nav-links a, #navContactBtn').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if(href && href !== '#') {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            } else if(this.id === 'navContactBtn') {
+                e.preventDefault();
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            } else if(href === '#') {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+
+    renderApartments();
+
+    // Ajout d'une note contextuelle
+    const addLocalNote = () => {
+        const container = document.querySelector('.container');
+        if(container && !document.querySelector('.local-note')) {
+            const noteDiv = document.createElement('div');
+            noteDiv.className = 'local-note';
+            noteDiv.style.background = '#f9efdf';
+            noteDiv.style.padding = '12px 20px';
+            noteDiv.style.borderRadius = '60px';
+            noteDiv.style.marginBottom = '1.5rem';
+            noteDiv.style.fontSize = '0.85rem';
+            noteDiv.style.textAlign = 'center';
+            noteDiv.innerHTML = '<i class="fas fa-star-of-life"></i> <strong>Ngaoundéré prestige</strong> — Tous nos appartements disposent de <strong>3 chambres, 3 douches internes, salon d’accueil et salle à manger spacieuse</strong>. Idéal pour familles et cadres expatriés. Réservation possible pour 3 mois en FCFA.';
+            container.insertBefore(noteDiv, container.firstChild);
+        }
+    };
+    addLocalNote();
+</script>
+</body>
+</html>
